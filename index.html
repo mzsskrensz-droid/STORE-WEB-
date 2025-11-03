@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whfriend's Store - Produk Gaming Terbaik</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .product-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .product-card p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .stock {
+            font-size: 1rem;
+            color: #28a745;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .stock-low {
+            color: #ffc107;
+        }
+
+        .stock-very-low {
+            color: #dc3545;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .features {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .features h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            opacity: 0.8;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b6b;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h2 {
+            color: #333;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .cart-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #ff6b6b;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 100;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cart-indicator {
+                top: 10px;
+                right: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-indicator" id="cartIndicator" style="display: none;">0</div>
+    
+    <div class="container">
+        <div class="header">
+            <h1>🎮 Whfriend's Store</h1>
+            <p>Temukan Produk Digital Terbaik untuk Kebutuhan Gaming Anda</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Produk 1: Secret Tumbal -->
+            <div class="product-card">
+                <div class="product-badge">Hot Item</div>
+                <div class="product-icon">🛡️</div>
+                <h3>Secret Tumbal</h3>
+                <p>Item rahasia khusus untuk meningkatkan peluang dalam permainan. Dijamin aman dan efektif!</p>
+                <div class="price">Rp 5.250</div>
+                <div class="stock">Stok: 15</div>
+                <button class="btn add-to-cart" data-id="1" data-name="Secret Tumbal" data-price="5250" data-stock="15">Tambah ke Keranjang</button>
+            </div>
+
+            <!-- Produk 2: Coin 1M -->
+            <div class="product-card">
+                <div class="product-badge stock-very-low">Stok Terbatas</div>
+                <div class="product-icon">💰</div>
+                <h3>Coin 1M</h3>
+                <p>Paket koin sebanyak 1 juta untuk kebutuhan dalam game. Transaksi cepat dan aman.</p>
+                <div class="price">Rp 11.000</div>
+                <div class="stock stock-very-low">Stok: 6</div>
+                <button class="btn add-to-cart" data-id="2" data-name="Coin 1M" data-price="11000" data-stock="6">Tambah ke Keranjang</button>
+            </div>
+
+            <!-- Produk 3: Coming Soon -->
+            <div class="product-card">
+                <div class="product-icon">🚀</div>
+                <h3>Produk Baru</h3>
+                <p>Produk eksklusif lainnya akan segera hadir. Pantau terus toko kami untuk update terbaru!</p>
+                <div class="price">Coming Soon</div>
+                <div class="stock">Segera Hadir</div>
+                <button class="btn" disabled>Segera Hadir</button>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>🌟 Keunggulan Kami</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Instant Delivery</h3>
+                    <p>Produk dikirim secara instan setelah pembayaran</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Aman & Terpercaya</h3>
+                    <p>Transaksi aman dengan garansi produk</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💬</div>
+                    <h3>Support 24/7</h3>
+                    <p>Customer service siap membantu kapan saja</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Harga Terjangkau</h3>
+                    <p>Harga kompetitif dengan kualitas terbaik</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2024 Whfriend's Store. All rights reserved.</p>
+        </div>
+    </div>
+
+    <!-- Modal Checkout -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Checkout</h2>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="checkoutForm">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="gameId">ID Game</label>
+                    <input type="text" id="gameId" name="gameId" required>
+                </div>
+                <div class="form-group">
+                    <label for="paymentMethod">Metode Pembayaran</label>
+                    <select id="paymentMethod" name="paymentMethod" required>
+                        <option value="">Pilih Metode</option>
+                        <option value="bank">Transfer Bank</option>
+                        <option value="ewallet">E-Wallet</option>
+                        <option value="qris">QRIS</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Catatan (Opsional)</label>
+                    <textarea id="notes" name="notes" rows="3"></textarea>
+                </div>
+                <div id="orderSummary" class="form-group">
+                    <!-- Order summary will be inserted here -->
+                </div>
+                <button type="submit" class="btn">Konfirmasi Pembelian</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Cart functionality
+        let cart = [];
+        
+        // Animasi untuk product cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.product-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 200);
+            });
+
+            // Update stok indicator
+            const stockElements = document.querySelectorAll('.stock');
+            stockElements.forEach(stock => {
+                const stockText = stock.textContent;
+                const stockNumber = parseInt(stockText.replace('Stok: ', ''));
+                
+                if (!isNaN(stockNumber)) {
+                    if (stockNumber <= 5) {
+                        stock.classList.add('stock-very-low');
+                    } else if (stockNumber <= 10) {
+                        stock.classList.add('stock-low');
+                    }
+                }
+            });
+            
+            // Add to cart functionality
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = this.dataset.id;
+                    const name = this.dataset.name;
+                    const price = parseInt(this.dataset.price);
+                    const stock = parseInt(this.dataset.stock);
+                    
+                    // Check if product is already in cart
+                    const existingItem = cart.find(item => item.id === id);
+                    
+                    if (existingItem) {
+                        if (existingItem.quantity < stock) {
+                            existingItem.quantity++;
+                        } else {
+                            alert('Stok tidak mencukupi!');
+                            return;
+                        }
+                    } else {
+                        cart.push({
+                            id: id,
+                            name: name,
+                            price: price,
+                            quantity: 1
+                        });
+                    }
+                    
+                    updateCartIndicator();
+                    showCheckoutModal();
+                });
+            });
+            
+            // Modal functionality
+            const modal = document.getElementById('checkoutModal');
+            const closeBtn = document.getElementById('closeModal');
+            const checkoutForm = document.getElementById('checkoutForm');
+            
+            closeBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            checkoutForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                processOrder();
+            });
+        });
+        
+        function updateCartIndicator() {
+            const cartIndicator = document.getElementById('cartIndicator');
+            const totalItems = cart.reduce((total, item) => total + item.quantity, 0);
+            
+            if (totalItems > 0) {
+                cartIndicator.style.display = 'flex';
+                cartIndicator.textContent = totalItems;
+            } else {
+                cartIndicator.style.display = 'none';
+            }
+        }
+        
+        function showCheckoutModal() {
+            const modal = document.getElementById('checkoutModal');
+            const orderSummary = document.getElementById('orderSummary');
+            
+            // Build order summary
+            let summaryHTML = '<h3>Ringkasan Pesanan</h3>';
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                summaryHTML += `
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span>${item.name} (${item.quantity}x)</span>
+                        <span>Rp ${itemTotal.toLocaleString('id-ID')}</span>
+                    </div>
+                `;
+            });
+            
+            summaryHTML += `
+                <div style="display: flex; justify-content: space-between; font-weight: bold; border-top: 1px solid #ddd; padding-top: 10px; margin-top: 10px;">
+                    <span>Total</span>
+                    <span>Rp ${total.toLocaleString('id-ID')}</span>
+                </div>
+            `;
+            
+            orderSummary.innerHTML = summaryHTML;
+            modal.style.display = 'flex';
+        }
+        
+        function processOrder() {
+            // In a real application, you would send this data to a server
+            alert('Pesanan Anda telah diterima! Kami akan menghubungi Anda segera untuk proses pembayaran.');
+            
+            // Reset cart and close modal
+            cart = [];
+            updateCartIndicator();
+            document.getElementById('checkoutModal').style.display = 'none';
+            document.getElementById('checkoutForm').reset();
+        }
+    </script>
+</body>
+</html>
